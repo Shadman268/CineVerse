@@ -42,7 +42,7 @@ public class MoviesController : ControllerBase
 
         return Ok(movies);
     }
-
+    // will fix
     // GET: api/movies/5
     [HttpGet("{id}")]
     public async Task<ActionResult<MovieDto>> GetMovie(int id)
