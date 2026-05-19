@@ -102,11 +102,11 @@ public class CineVerseDbContext : DbContext
             entity.HasOne(st => st.Movie)
                   .WithMany(m => m.ShowTimes)
                   .HasForeignKey(st => st.MovieId)
-                  .OnDelete(DeleteBehavior.Cascade);
+                  .OnDelete(DeleteBehavior.Restrict); // Changed from Cascade to Restrict
             entity.HasOne(st => st.Screen)
                   .WithMany(s => s.ShowTimes)
                   .HasForeignKey(st => st.ScreenId)
-                  .OnDelete(DeleteBehavior.Cascade);
+                  .OnDelete(DeleteBehavior.Restrict); // Changed from Cascade to Restrict
             entity.HasIndex(e => e.MovieId);
             entity.HasIndex(e => e.ScreenId);
             entity.HasIndex(e => e.StartTime);
@@ -125,7 +125,7 @@ public class CineVerseDbContext : DbContext
             entity.HasOne(sts => sts.Seat)
                   .WithMany(s => s.ShowTimeSeats)
                   .HasForeignKey(sts => sts.SeatId)
-                  .OnDelete(DeleteBehavior.Cascade);
+                  .OnDelete(DeleteBehavior.Restrict); // Changed from Cascade to Restrict
             entity.HasIndex(e => new { e.ShowTimeId, e.SeatId }).IsUnique();
             entity.HasIndex(e => e.ShowTimeId);
             entity.HasIndex(e => e.Status);
@@ -142,11 +142,11 @@ public class CineVerseDbContext : DbContext
             entity.HasOne(b => b.User)
                   .WithMany(u => u.Bookings)
                   .HasForeignKey(b => b.UserId)
-                  .OnDelete(DeleteBehavior.Restrict);
+                  .OnDelete(DeleteBehavior.Restrict); // Changed from Cascade to Restrict
             entity.HasOne(b => b.ShowTime)
                   .WithMany(st => st.Bookings)
                   .HasForeignKey(b => b.ShowTimeId)
-                  .OnDelete(DeleteBehavior.Restrict);
+                  .OnDelete(DeleteBehavior.Restrict); // Changed from Cascade to Restrict
             entity.HasIndex(e => e.UserId);
             entity.HasIndex(e => e.BookingDate);
         });
@@ -162,7 +162,7 @@ public class CineVerseDbContext : DbContext
             entity.HasOne(bs => bs.ShowTimeSeat)
                   .WithOne(sts => sts.BookingSeat)
                   .HasForeignKey<BookingSeat>(bs => bs.ShowTimeSeatId)
-                  .OnDelete(DeleteBehavior.Cascade);
+                  .OnDelete(DeleteBehavior.Restrict); // Changed from Cascade to Restrict
             entity.HasIndex(e => new { e.BookingId, e.ShowTimeSeatId }).IsUnique();
             entity.HasIndex(e => e.BookingId);
         });
@@ -178,7 +178,7 @@ public class CineVerseDbContext : DbContext
             entity.HasOne(p => p.Booking)
                   .WithOne(b => b.Payment)
                   .HasForeignKey<Payment>(p => p.BookingId)
-                  .OnDelete(DeleteBehavior.Restrict);
+                  .OnDelete(DeleteBehavior.Cascade);
             entity.HasIndex(e => e.BookingId);
             entity.HasIndex(e => e.TransactionId);
             entity.HasIndex(e => e.Status);
